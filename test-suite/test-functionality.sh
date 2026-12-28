@@ -205,7 +205,9 @@ run_tests() {
     return $result
 }
 
-parse_arguments() {
+# run the tests named on the command line (if any) or the default tests (otherwise)
+main() {
+    ## arg parsing needs to be in main, or $@ will be automatically made local
     while [ "$#" -gt 0 ]; do
         case "$1" in
             --overlord-user)
@@ -227,11 +229,6 @@ parse_arguments() {
                 ;;
         esac
     done
-}
-
-# run the tests named on the command line (if any) or the default tests (otherwise)
-main() {
-    parse_arguments || return
 
     setup_test_tools || return
 
