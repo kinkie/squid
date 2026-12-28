@@ -88,6 +88,7 @@ start_overlord() {
 
     # Do not be tempted to simply run `sudo ... overlord.pl`: User nobody will
     # lack read permissions, and sudo will ask for a password.
+    echo running perl $SQUID_OVERLORD_DIR/overlord.pl ${SQUID_PREFIX:+"--squid-prefix $SQUID_PREFIX"}
     sudo -n --background -u nobody perl $SQUID_OVERLORD_DIR/overlord.pl ${SQUID_PREFIX:+"--squid-prefix $SQUID_PREFIX"}> $log 2>&1 || return
     echo "Started squid-overlord service at $url"
 }
