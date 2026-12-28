@@ -39,6 +39,8 @@ env:
   # tries to balance the two concerns.
   CHECKOUT_FETCH_DEPTH: 1001
 
+  PREFIX: /usr/local/squid
+
 jobs:
 
   functionality-tests:
@@ -75,13 +77,13 @@ jobs:
           fetch-depth: ${{ env.CHECKOUT_FETCH_DEPTH }}
 
       - run: ./bootstrap.sh
-      - run: ./configure --with-openssl
+      - run: ./configure --with-openssl --prefix="${{ env.PREFIX }}"
       - run: make -j`nproc`
       - run: |
           sudo make install
           sudo chown -R nobody:nogroup /usr/local/squid
 
-      - run: ./test-suite/test-functionality.sh
+      - run: ./test-suite/test-functionality.sh --squid-prefix "${{ env.PREFIX }}"
 
       # Squid logs are not readable to actions/upload-artifact below
       - name: Prep test logs
