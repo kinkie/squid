@@ -19,6 +19,8 @@ echo "CLONES_DIR=${CLONES_DIR:=$TMPDIR/clones}"
 echo "DAFT_DIR=${DAFT_DIR:=$CLONES_DIR/daft}"
 echo "SQUID_DAFTS_DIR=${SQUID_DAFTS_DIR:=$CLONES_DIR/squid-dafts}"
 echo "SQUID_OVERLORD_DIR=${SQUID_OVERLORD_DIR:=$CLONES_DIR/squid-overlord}"
+echo "OVERLORD_USER=${OVERLORD_USER:=nobody}"
+echo "SQUID_PREFIX=${SQUID_PREFIX:=}"
 
 # print an error message (with special markers recognized by GitHub Actions)
 echo_error() {
@@ -203,8 +205,33 @@ run_tests() {
     return $result
 }
 
+parse_arguments() {
+    while [ "$#" -gt 0 ]; do
+        case "$1" in
+            --overlord-user)
+                test "$#" -ge 2 || { echo_error "Missing argument for $1"; return 1; }
+                OVERLORD_USER="$2"
+                shift 2
+                ;;
+            --current-user)
+                OVERLORD_USER=""
+                shift 1
+                ;;
+            --squid-prefix)
+                test "$#" -ge 2 || { echo_error "Missing argument for $1"; return 1; }
+                SQUID_PREFIX="$2"
+                shift 2
+                ;;
+            *)
+                break
+                ;;
+        esac
+    done
+}
+
 # run the tests named on the command line (if any) or the default tests (otherwise)
 main() {
+    parse_arguments || return
 
     setup_test_tools || return
 
