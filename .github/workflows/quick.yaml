@@ -93,7 +93,7 @@ jobs:
           ./bootstrap.sh
           ./configure --with-openssl --prefix="${{ env.PREFIX }}"
           make -j`nproc`
-          make install
+          sudo make install
           sudo chown -R nobody:nogroup "${{ env.PREFIX }}"
       - run: ./test-suite/test-functionality.sh --squid-prefix "${{ env.PREFIX }}"
 
