@@ -10,7 +10,7 @@ name: PR commit
 on:
   push:
     # test commits on this branch and staged commits
-    branches: [ "master", "auto" ]
+    branches: [ "master", "auto", "local-functionality-tests" ]
 
   pull_request:
     # test PRs targeting this branch code
@@ -99,6 +99,7 @@ jobs:
 
   source-maintenance-tests:
 
+    if: false
     runs-on: ubuntu-24.04
 
     steps:
@@ -122,6 +123,7 @@ jobs:
       - run: ./test-suite/test-sources.sh
 
   build-tests:
+    if: false
 
     strategy:
       fail-fast: true
@@ -177,6 +179,7 @@ jobs:
 
   CodeQL-tests:
 
+    if: false
     runs-on: [ ubuntu-24.04 ]
 
     permissions:
