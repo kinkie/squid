@@ -39,12 +39,12 @@ env:
   # tries to balance the two concerns.
   CHECKOUT_FETCH_DEPTH: 1001
 
-  PREFIX: /usr/local
+  PREFIX: /usr/local/squid
 
   # if specified, store and retrieve files under PREFIX.
   # only useful to develop test-functionality. DO NOT keep in production
   # keep path in sync with prefix
-  CACHE_KEY: squid-installed-test-functionality-usr-local
+  CACHE_KEY: squid-installed-test-functionality-usr-local-squid
 
 jobs:
 
@@ -98,7 +98,7 @@ jobs:
         if: steps.cache-build-artifacts.outputs.cache-hit != 'true'
         run: |
           ./bootstrap.sh
-          ./configure --with-openssl --prefix="${{ env.PREFIX }}"
+          ./configure --with-openssl
           make -j`nproc`
           sudo make install
           sudo chown -R nobody:nogroup "${{ env.PREFIX }}"
