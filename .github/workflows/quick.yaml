@@ -41,6 +41,10 @@ env:
 
   PREFIX: /usr/local/squid
 
+  # if specified, store and retrieve files under PREFIX.
+  # only useful to develop test-functionality. DO NOT keep in production
+  CACHE_KEY: squid-installed-test-functionality
+
 jobs:
 
   functionality-tests:
@@ -76,19 +80,26 @@ jobs:
         with:
           fetch-depth: ${{ env.CHECKOUT_FETCH_DEPTH }}
 
-      - run: ./bootstrap.sh
-      - run: ./configure --with-openssl --prefix="${{ env.PREFIX }}"
-      - run: make -j`nproc`
-      - run: |
-          sudo make install
-          sudo chown -R nobody:nogroup /usr/local/squid
+      - name: Set up cache for PREFIX
+        uses: actions/cache@v5
+        id: cache-build-artifacts
+        with:
+          path: ${{ env.PREFIX }}
+          key: ${{ env.CACHE_KEY }}
 
+      - name: Build and install squid
+        if: steps.cache-build-artifacts.outputs.cache-hit != 'true'
+        run: |
+          ./bootstrap.sh
+          ./configure --with-openssl --prefix="${{ env.PREFIX }}"
+          make -j`nproc` install
+          sudo chown -R nobody:nogroup "${{ env.PREFIX }}"
       - run: ./test-suite/test-functionality.sh --squid-prefix "${{ env.PREFIX }}"
 
       # Squid logs are not readable to actions/upload-artifact below
       - name: Prep test logs
         if: success() || failure()
-        run: sudo chmod -R a+rX /usr/local/squid
+        run: sudo chmod -R a+rX "${{ env.PREFIX }}"
 
       - name: Publish test logs
         if: success() || failure()
@@ -97,7 +108,7 @@ jobs:
           name: test-logs
           path: |
             ${{ runner.temp }}/*.log
-            /usr/local/squid/var/logs/overlord/*.log
+            ${{ env.PREFIX }}/var/logs/overlord/*.log
 
   source-maintenance-tests:
 
