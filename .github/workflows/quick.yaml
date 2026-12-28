@@ -39,12 +39,12 @@ env:
   # tries to balance the two concerns.
   CHECKOUT_FETCH_DEPTH: 1001
 
-  PREFIX: /usr/local/squid
+  PREFIX: /usr/local
 
   # if specified, store and retrieve files under PREFIX.
   # only useful to develop test-functionality. DO NOT keep in production
   # keep path in sync with prefix
-  CACHE_KEY: squid-installed-test-functionality-usr-local-squid
+  CACHE_KEY: squid-installed-test-functionality-usr-local
 
 jobs:
 
