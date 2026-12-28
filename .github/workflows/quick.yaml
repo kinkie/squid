@@ -43,7 +43,8 @@ env:
 
   # if specified, store and retrieve files under PREFIX.
   # only useful to develop test-functionality. DO NOT keep in production
-  CACHE_KEY: squid-installed-test-functionality
+  # keep path in sync with prefix
+  CACHE_KEY: squid-installed-test-functionality-usr-local-squid
 
 jobs:
 
