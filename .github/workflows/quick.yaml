@@ -98,11 +98,11 @@ jobs:
         if: steps.cache-build-artifacts.outputs.cache-hit != 'true'
         run: |
           ./bootstrap.sh
-          ./configure --with-openssl #--prefix="${{ env.PREFIX}}"
+          ./configure --with-openssl
           make -j`nproc`
           sudo make install
           sudo chown -R nobody:nogroup "${{ env.PREFIX }}"
-      - run: ./test-suite/test-functionality.sh #--squid-prefix "${{ env.PREFIX }}"
+      - run: ./test-suite/test-functionality.sh
 
       # Squid logs are not readable to actions/upload-artifact below
       - name: Prep test logs
