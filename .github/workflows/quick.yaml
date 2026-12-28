@@ -82,12 +82,14 @@ jobs:
           fetch-depth: ${{ env.CHECKOUT_FETCH_DEPTH }}
 
       - name: Prepare ${{ env.PREFIX }}
+        if: false
         run: |
           sudo mkdir -p ${{ env.PREFIX }}
 
       - name: Set up cache for PREFIX
         uses: actions/cache@v5
         id: cache-build-artifacts
+        if: false
         with:
           path: ${{ env.PREFIX }}
           key: ${{ env.CACHE_KEY }}
