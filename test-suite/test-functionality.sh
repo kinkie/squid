@@ -80,6 +80,12 @@ clone_repo() {
 start_overlord() {
     local url=http://localhost:13128/
     local log=$TMPDIR/squid-overlord.log
+
+    ls -l $SQUID_OVERLORD_DIR
+    ls -l $SQUID_OVERLORD_DIR/overlord.pl
+    test -n "$SQUID_PREFIX" && ls -l $SQUID_PREFIX
+    test -n "$DAFT_DIR" && ls -l $DAFT_DIR
+
     if test -e $log && curl -H 'Pop-Version: 4' --no-progress-meter $url/check > /dev/null
     then
         echo "Will reuse squid-overlord service running at $url"
