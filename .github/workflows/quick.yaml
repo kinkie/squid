@@ -39,7 +39,7 @@ env:
   # tries to balance the two concerns.
   CHECKOUT_FETCH_DEPTH: 1001
 
-  SQUID_PREFIX: $HOME/install
+  SQUID_PREFIX: /var/tmp/squid
 
   # if specified, store and retrieve files under SQUID_PREFIX.
   # only useful to develop test-functionality. DO NOT keep in production
