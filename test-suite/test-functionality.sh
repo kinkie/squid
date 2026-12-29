@@ -82,7 +82,6 @@ start_overlord() {
     local log=$TMPDIR/squid-overlord.log
 
     echo "::group::Overlord directory contents"
-    echo "XXX OVDRLORD DIR XXX"
     ls -l $SQUID_OVERLORD_DIR/overlord.pl
     echo "::endgroup::"
     echo "::group::SQUID_PREFIX contents"

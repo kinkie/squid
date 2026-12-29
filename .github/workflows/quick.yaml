@@ -39,12 +39,12 @@ env:
   # tries to balance the two concerns.
   CHECKOUT_FETCH_DEPTH: 1001
 
-  SQUID_PREFIX: /var/tmp/squid
+  SQUID_PREFIX: /usr/local/squid
 
   # if specified, store and retrieve files under SQUID_PREFIX.
   # only useful to develop test-functionality. DO NOT keep in production
   # keep path in sync with prefix
-  CACHE_KEY: squid-installed-test-functionality-home-install
+  CACHE_KEY: squid-installed-test-functionality-usr-local-squid
 
 jobs:
 
