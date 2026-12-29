@@ -83,9 +83,12 @@ start_overlord() {
 
     echo "::group::Overlord directory contents"
     echo "XXX OVDRLORD DIR XXX"
-    ls -l $SQUID_OVERLORD_DIR
     ls -l $SQUID_OVERLORD_DIR/overlord.pl
+    echo "::endgroup::"
+    echo "::group::SQUID_PREFIX contents"
     test -n "$SQUID_PREFIX" && ls -l $SQUID_PREFIX
+    echo "::endgroup::"
+    echo "::group::DAFT_DIR contents"
     test -n "$DAFT_DIR" && ls -l $DAFT_DIR
     echo "::endgroup::"
 
