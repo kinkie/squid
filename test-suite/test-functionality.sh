@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/sh -x
 #
 ## Copyright (C) 1996-2026 The Squid Software Foundation and contributors
 ##
