@@ -85,15 +85,15 @@ jobs:
         run: |
           sudo mkdir -p ${{ env.SQUID_PREFIX }}
 
-      - name: Set up cache for SQUID_PREFIX
-        uses: actions/cache@v5
-        id: cache-build-artifacts
+      - name: Recover up cache for SQUID_PREFIX
+        uses: actions/cache/restore@v5
+        id: restore-build-artifacts
         with:
           path: ${{ env.SQUID_PREFIX }}
           key: ${{ env.CACHE_KEY }}
 
       - name: Build and install squid
-        if: steps.cache-build-artifacts.outputs.cache-hit != 'true'
+        if: steps.restore-build-artifacts.outputs.cache-hit != 'true'
         run: |
           ./bootstrap.sh
           ./configure --with-openssl --prefix="${{ env.SQUID_PREFIX }}"
@@ -101,6 +101,14 @@ jobs:
           sudo make install
           # sudo chown -R nobody:nogroup "${{ env.SQUID_PREFIX }}"
       - run: ./test-suite/test-functionality.sh
+
+      - name: Save cache for SQUID_PREFIX
+        uses: actions/cache/save@v5
+        id: save-build-artifacts
+        if: steps.restore-build-artifacts.outputs.cache-hit != 'true'
+        with:
+          path: ${{ env.SQUID_PREFIX }}
+          key: ${{ env.CACHE_KEY }}
 
       # Squid logs are not readable to actions/upload-artifact below
       - name: Prep test logs
