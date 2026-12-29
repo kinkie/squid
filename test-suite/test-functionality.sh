@@ -81,10 +81,13 @@ start_overlord() {
     local url=http://localhost:13128/
     local log=$TMPDIR/squid-overlord.log
 
+    echo "::group::Overlord directory contents"
+    echo "XXX OVDRLORD DIR XXX"
     ls -l $SQUID_OVERLORD_DIR
     ls -l $SQUID_OVERLORD_DIR/overlord.pl
     test -n "$SQUID_PREFIX" && ls -l $SQUID_PREFIX
     test -n "$DAFT_DIR" && ls -l $DAFT_DIR
+    echo "::endgroup::"
 
     if test -e $log && curl -H 'Pop-Version: 4' --no-progress-meter $url/check > /dev/null
     then
