@@ -84,6 +84,24 @@ jobs:
       - name: Prepare ${{ env.PREFIX }}
         run: |
           sudo mkdir -p ${{ env.PREFIX }}
+          echo "environment"
+          env
+          echo "pwd"
+          pwd
+          echo "current directory contents"
+          ls -l
+          echo "home dir contents"
+          ls -l $HOME
+          echo "prefix dir contents"
+          ls -l ${{ env.PREFIX }}
+          echo "overlord dir contents"
+          ls -l ${{ env.SQUID_OVERLORD_DIR }}
+          echo "squid dafts dir contents"
+          ls -l ${{ env.SQUID_DAFTS_DIR }}
+          echo "daft dir contents"
+          ls -l ${{ env.DAFT_DIR }}
+          echo "runner temp dir contents"
+          ls -l ${{ runner.temp }}
 
       - name: Set up cache for PREFIX
         uses: actions/cache@v5
