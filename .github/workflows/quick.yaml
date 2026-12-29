@@ -100,7 +100,6 @@ jobs:
           make -j`nproc`
           sudo make install
           # sudo chown -R nobody:nogroup "${{ env.SQUID_PREFIX }}"
-      - run: ./test-suite/test-functionality.sh
 
       - name: Save cache for SQUID_PREFIX
         uses: actions/cache/save@v5
@@ -109,6 +108,8 @@ jobs:
         with:
           path: ${{ env.SQUID_PREFIX }}
           key: ${{ env.CACHE_KEY }}
+
+      - run: ./test-suite/test-functionality.sh
 
       # Squid logs are not readable to actions/upload-artifact below
       - name: Prep test logs
