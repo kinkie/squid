@@ -125,6 +125,7 @@ jobs:
           path: |
             ${{ runner.temp }}/*.log
             ${{ env.SQUID_PREFIX }}/var/logs/overlord/*.log
+            ${{ env.SQUID_PREFIX }}/var/logs/squid/*.log
 
   source-maintenance-tests:
 
