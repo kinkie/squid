@@ -46,7 +46,7 @@ env:
   # keep path in sync with prefix
   CACHE_KEY: squid-installed-test-functionality-usr-local-squid
 
-  USER: nobody
+  WORKFLOW_USER: nobody
 
 jobs:
 
@@ -86,7 +86,7 @@ jobs:
       - name: Prepare ${{ env.SQUID_PREFIX }}
         run: |
           sudo mkdir -p ${{ env.SQUID_PREFIX }}
-          sudo chown -R $USER ${{ env.SQUID_PREFIX }}
+          sudo chown -R $WORKFLOW_USER ${{ env.SQUID_PREFIX }}
 
       - name: Recover up cache for SQUID_PREFIX
         uses: actions/cache/restore@v5
@@ -102,7 +102,7 @@ jobs:
           ./configure --with-openssl --prefix="${{ env.SQUID_PREFIX }}"
           make -j`nproc`
           sudo make install
-          sudo chown -R ${{ env.USER }} "${{ env.SQUID_PREFIX }}"
+          sudo chown -R ${{ env.WORKFLOW_USER }} "${{ env.SQUID_PREFIX }}"
           sudo chmod -R a+w "${{ env.SQUID_PREFIX }}/etc/squid.conf"
 
       - name: Save cache for SQUID_PREFIX
@@ -115,7 +115,7 @@ jobs:
 
       - name: Ensure SQUID_PREFIX permissions
         run: |
-          sudo chown -R ${{ env.USER }} "${{ env.SQUID_PREFIX }}"
+          sudo chown -R ${{ env.WORKFLOW_USER }} "${{ env.SQUID_PREFIX }}"
           sudo chmod a+w "${{ env.SQUID_PREFIX }}/etc/squid.conf"
 
       - run: ./test-suite/test-functionality.sh
