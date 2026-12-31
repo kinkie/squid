@@ -86,7 +86,7 @@ jobs:
       - name: Prepare ${{ env.SQUID_PREFIX }}
         run: |
           sudo mkdir -p ${{ env.SQUID_PREFIX }}
-          sudo chown -R $USER:$USER ${{ env.SQUID_PREFIX }}
+          sudo chown -R $USER ${{ env.SQUID_PREFIX }}
 
       - name: Recover up cache for SQUID_PREFIX
         uses: actions/cache/restore@v5
