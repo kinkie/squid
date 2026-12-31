@@ -46,7 +46,7 @@ env:
   # keep path in sync with prefix
   CACHE_KEY: squid-installed-test-functionality-usr-local-squid
 
-  WORKFLOW_USER: nobody
+  WORKFLOW_USER: ${{ env.USER }}
 
 jobs:
 
