@@ -116,15 +116,13 @@ jobs:
       - name: Ensure SQUID_PREFIX permissions
         run: |
           sudo chown -R ${{ env.WORKFLOW_USER }} "${{ env.SQUID_PREFIX }}"
+          sudo chmod -R a+rX "${{ env.SQUID_PREFIX }}"
           sudo chmod a+w "${{ env.SQUID_PREFIX }}/etc/squid.conf"
 
-      - run: ./test-suite/test-functionality.sh
+      - name: Run functionality tests
+        run: ./test-suite/test-functionality.sh --overlord-user "${{ env.WORKFLOW_USER }}" --squid-prefix "${{ env.SQUID_PREFIX }}"
 
       # Squid logs are not readable to actions/upload-artifact below
-      - name: Prep test logs
-        if: success() || failure()
-        run: sudo chmod -R a+rX "${{ env.SQUID_PREFIX }}"
-
       - name: Publish test logs
         if: success() || failure()
         uses: actions/upload-artifact@v4
