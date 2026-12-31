@@ -113,6 +113,11 @@ jobs:
           path: ${{ env.SQUID_PREFIX }}
           key: ${{ env.CACHE_KEY }}
 
+      - name: Ensure SQUID_PREFIX permissions
+        run: |
+          sudo chown -R ${{ env.USER }} "${{ env.SQUID_PREFIX }}"
+          sudo chmod a+w "${{ env.SQUID_PREFIX }}/etc/squid.conf"
+
       - run: ./test-suite/test-functionality.sh
 
       # Squid logs are not readable to actions/upload-artifact below
