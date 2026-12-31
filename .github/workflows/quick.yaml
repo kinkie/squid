@@ -41,11 +41,6 @@ env:
 
   SQUID_PREFIX: /usr/local/squid
 
-  # if specified, store and retrieve files under SQUID_PREFIX.
-  # only useful to develop test-functionality. DO NOT keep in production
-  # keep path in sync with prefix
-  CACHE_KEY: squid-installed-test-functionality-usr-local-squid
-
   WORKFLOW_USER: runner
 
 jobs:
@@ -93,7 +88,8 @@ jobs:
         id: restore-build-artifacts
         with:
           path: ${{ env.SQUID_PREFIX }}
-          key: ${{ env.CACHE_KEY }}
+          # keep in sync with recover step
+          key: squid-installed-test-functionality-${{ env.SQUID_PREFIX }}-${{ env.WORKFLOW_USER }}
 
       - name: Build and install squid
         if: steps.restore-build-artifacts.outputs.cache-hit != 'true'
@@ -111,7 +107,8 @@ jobs:
         if: steps.restore-build-artifacts.outputs.cache-hit != 'true'
         with:
           path: ${{ env.SQUID_PREFIX }}
-          key: ${{ env.CACHE_KEY }}
+          # keep in sync with save step
+          key: squid-installed-test-functionality-${{ env.SQUID_PREFIX }}-${{ env.WORKFLOW_USER }}
 
       - name: Ensure SQUID_PREFIX permissions
         run: |
