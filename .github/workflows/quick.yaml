@@ -46,7 +46,7 @@ jobs:
     runs-on: ubuntu-24.04
 
     env:
-      SQUID_PREFIX: /var/tmp/squid
+      SQUID_PREFIX: /usr/local/squid
       WORKFLOW_USER: runner
 
     steps:
