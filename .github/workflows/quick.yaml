@@ -39,15 +39,15 @@ env:
   # tries to balance the two concerns.
   CHECKOUT_FETCH_DEPTH: 1001
 
-  SQUID_PREFIX: /usr/local/squid
-
-  WORKFLOW_USER: runner
-
 jobs:
 
   functionality-tests:
 
     runs-on: ubuntu-24.04
+
+    env:
+      SQUID_PREFIX: ${{ env.TMPDIR }}/squid
+      WORKFLOW_USER: ${{ github.actor }}
 
     steps:
       # XXX: A hack to fix Ubuntu runners that were created in April 2025.
