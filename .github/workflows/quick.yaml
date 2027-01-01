@@ -47,7 +47,7 @@ jobs:
 
     env:
       SQUID_PREFIX: ${TMPDIR}/squid
-      WORKFLOW_USER: ${{ github.actor }}
+      WORKFLOW_USER: runner
 
     steps:
       # XXX: A hack to fix Ubuntu runners that were created in April 2025.
